@@ -2,7 +2,7 @@
 
 require 'init.php';
 
-require INC_DIR . DIRECTORY_SEPARATOR . 'libs' . DIRECTORY_SEPARATOR . 'EasyCaptcha' . DIRECTORY_SEPARATOR . 'php-captcha.inc.php';
+require APP_DIR . DIRECTORY_SEPARATOR . 'libs' . DIRECTORY_SEPARATOR . 'EasyCaptcha' . DIRECTORY_SEPARATOR . 'php-captcha.inc.php';
 
 $fonts = array(
 	'',

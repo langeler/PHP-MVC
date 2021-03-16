@@ -178,23 +178,6 @@ class Utils {
 		return $flashes;
 	}
 
-	/* captcha */
-	public static function checkCaptcha() {
-
-		if(!isset($_SESSION['CAPTCHA_SEC_CODE'])) {
-			return false;
-		}
-
-		if(!isset($_POST['captcha_code'])) {
-			return false;
-		}
-
-		$captchaCode = $_SESSION['CAPTCHA_SEC_CODE'];
-
-		unset($_SESSION['CAPTCHA_SEC_CODE']);
-		return (strtolower($captchaCode) === strtolower($_POST['captcha_code']));
-	}
-
 	/* validations */
 	public static function isAlphanumeric($txt = null) {
 
@@ -210,47 +193,16 @@ class Utils {
 	}
 
 	public static function isEmail($email) {
+	
+	// Remove all illegal characters from email
+	$email = filter_var($email, FILTER_SANITIZE_EMAIL);
 
-		if(empty($email)) {
-			return false;
-		}
-
-		if (strpos($email, '@', 1 ) === false) {
-			return false;
-		}
-
-		list($local, $domain) = explode('@', $email, 2);
-
-		if (!preg_match( '/^[a-zA-Z0-9!#$%&\'*+\/=?^_`{|}~\.-]+$/', $local)) {
-			return false;
-		}
-
-		if (preg_match('/\.{2,}/', $domain)) {
-			return false;
-		}
-
-		if (trim($domain, " \t\n\r\0\x0B.") !== $domain) {
-			return false;
-		}
-
-		$subs = explode('.', $domain);
-
-		if (2 > count($subs)) {
-			return false;
-		}
-
-		foreach ($subs as $sub) {
-
-			if (trim($sub, " \t\n\r\0\x0B-") !== $sub) {
-				return false;
-			}
-
-			if (!preg_match('/^[a-z0-9-]+$/i', $sub)) {
-				return false;
-			}
-		}
-
+	// Validate the actual Email address
+	if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
 		return true;
+	}
+	
+	return false;
 	}
 
 	/* mailer */

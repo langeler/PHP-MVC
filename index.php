@@ -6,13 +6,13 @@
  */
 
 // script name name
-define('APP_NAME','PerunioCMS');
+define('APP_NAME','PerunioUMS');
 
 // script version
 define('APP_VER','1.0');
 
 // enable or disable debug mode
-define('IS_DEBUG',false);
+define('IS_DEBUG',true);
 
 define('IN_APP',true);
 

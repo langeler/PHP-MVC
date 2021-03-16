@@ -211,7 +211,7 @@ class DB {
 			$q .= $options['fields'];
 		}
 
-		else {
+		else{
 			$q .= '*';
 		}
 

@@ -15,11 +15,6 @@
 				<input required="required" type="email" name="data[email]" class="form-control" placeholder="Email">
 			</div>
 
-			<?php
-				// Add the form captcha element
-				echo $this->element('captcha');
-			?>
-
 			<button type="submit" class="btn btn-default">Send</button>
 		</form>
 	</div>

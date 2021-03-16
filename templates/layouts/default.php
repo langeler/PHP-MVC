@@ -1,10 +1,4 @@
-<?php
-	// If the IN_APP setting isn't already set
-	if(!defined('IN_APP')) {
-		exit; // exit application
-	}
-?>
-
+<?php if(!defined('IN_APP')){exit;} /* don't remove this line */ ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,20 +7,23 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex">
 
-	<title>
-	<?php echo
-		Utils::h(
-			getOption('website_name','PerunioUMS')
-		);?>
-	</title>
+    <title>
+    <?php echo
+        Utils::h(
+            getOption('website_name','PerunioUMS')
+        );?>
+    </title>
 
 	<!-- SEO meta tags -->
 	<meta name="description" content="">
 	<meta name="keywords" content="">
 	<meta name="author" content="">
 
-	<!-- Stylesheets (CSS) -->
-	<link rel="stylesheet" href="<?php echo Utils::assetUrl('/./assets/css/main.css') ;?>">
+	<!-- Bootstrap framework (CSS) -->
+	<link rel="stylesheet" href="<?php echo Utils::assetUrl('/./resources/css/bootstrap.min.css') ;?>">
+
+	<!-- Custom stylesheet (CSS) -->
+	<link rel="stylesheet" href="<?php echo Utils::assetUrl('/./resources/css/application.css') ;?>">
 
 	<!--[if lt IE 9]>
 		<script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
@@ -35,34 +32,32 @@
 </head>
 <body>
 
-<!-- Canvas -->
-<section class="canvas" id="canvas">
-	<?php echo $this->element('navbar') ;?>
+<?php echo $this->element('navbar') ;?>
 
 <div class="container">
-	<?php echo $this->element('flashes') ;?>
+
+
+    <div class="row page">
+        <div class="col-md-12">
+            <?php echo $this->element('flashes') ;?>
+
+            <?php echo $this->fetch('content') ;?>
+        </div>
+    </div>
+
+
+    <?php echo $this->element('footer') ;?>
+
+
 </div>
 
-	<?php echo $this->fetch('content') ;?>
-
-	<?php echo $this->element('footer') ;?>
-</section>
-
 	<!-- JQuery library (JavaScript) -->
-	<script src="<?php echo Utils::assetUrl('/./assets/js/jquery.min.js') ;?>"></script>
-
-	<!-- Google Maps API JavaScript -->
-	<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBMPknjpYjzI3FZAkX0Wct8zYuaqFfpQwQ"></script>
+	<script src="<?php echo Utils::assetUrl('/./resources/js/jquery.min.js') ;?>"></script>
 
 	<!-- Extended Bootstrap framework (JavaScript) -->
-	<script src="<?php echo Utils::assetUrl('/./assets/js/bootstrap/bootstrap.js') ;?>"></script>
+	<script src="<?php echo Utils::assetUrl('/./resources/js/bootstrap.min.js') ;?>"></script>
 
-	<!-- Custom JavaScript -->
-	<script src="<?php echo Utils::assetUrl('/./assets/js/custom/image-grid.js') ;?>"></script>
-	<script src="<?php echo Utils::assetUrl('/./assets/js/custom/zoom.js') ;?>"></script>
-	<script src="<?php echo Utils::assetUrl('/./assets/js/custom/application.js') ;?>"></script>
-
-	<!-- Custom AJAX JavaScript -->
-	<script src="<?php echo Utils::assetUrl('/./assets/js/ajax.js') ;?>"></script>
+	<!-- Custom scripts (JavaScript) -->
+	<script src="<?php echo Utils::assetUrl('/./resources/js/application.js') ;?>"></script>
 </body>
 </html>

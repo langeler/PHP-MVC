@@ -1,14 +1,7 @@
-<?php
-	// If the IN_APP setting isn't already set
-	if(!defined('IN_APP')) {
-		exit; // exit application
-	}
-?>
-
-<section class="p-y-lg p-x" style="background: url(../assets/img/purple_gradient2.png) top center; background-size: cover">
-  <nav class="navbar navbar-transparent m-b-0">
-    <div class="container-fluid">
-      <div class="navbar-header">
+<?php if(!defined('IN_APP')){exit;} /* don't remove this line */ ?>
+<div class="navbar navbar-default">
+    <div class="container">
+        <div class="navbar-header">
             <a href="<?php echo Router::url('/') ;?>" class="navbar-brand"><?php echo
                 Utils::h(
                     getOption('website_name','PerunioUMS')
@@ -81,6 +74,7 @@
 
             <?php } ?>
             </ul>
+
         </div>
     </div>
-</section>
+</div>

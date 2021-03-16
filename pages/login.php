@@ -19,19 +19,13 @@
 				<label >Password</label>
 				<input required="required" type="password" name="data[password]" class="form-control" placeholder="Password">
 			</div>
-
-			<?php
-				// Add the form captcha element
-				echo $this->element('captcha');
-			?>
-
 			<p>
 				<small>
 					<a href="<?php echo Router::url('/forgot-password') ;?>">Trouble logging in?</a>
 				</small>
 			</p>
 
-			<button type="submit" class="btn btn-default">Register</button>
+			<button type="submit" class="btn btn-default">Login</button>
 		</form>
 	</div>
 </div>

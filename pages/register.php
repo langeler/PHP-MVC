@@ -32,12 +32,6 @@
 				<label >Confirm password</label>
 				<input required="required" type="password" name="data[confirm_password]" class="form-control" placeholder="Confirm password">
 			</div>
-
-			<?php
-				// Add the form captcha element
-				echo $this->element('captcha');
-			?>
-
 			<button type="submit" class="btn btn-default">Register</button>
 		</form>
 	</div>
