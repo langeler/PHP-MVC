@@ -1,0 +1,12 @@
+/* ========================================================================
+ * Plugins - Include desired plugins (CSS)
+ * ========================================================================
+ * Copyright 2016-2017 Joakim Langeler
+ * Licensed under MIT (https://github.com/langeler/)
+ * ======================================================================== */
+
+/* Import Animate.css */
+@import url('./plugins/animate.css');
+
+/* Import Push.css */
+@import url('./plugins/push.css');

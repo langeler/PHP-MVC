@@ -1,0 +1,27 @@
+/* ========================================================================
+ * Fonts - Include desired fonts (CSS)
+ * ========================================================================
+ * Copyright 2016-2017 Joakim Langeler
+ * Licensed under MIT (https://github.com/langeler/)
+ * ======================================================================== */
+
+/* Import Google Pacifico */
+@import url('https://fonts.googleapis.com/css?family=Pacifico');
+
+/* Import Entypo */
+@import url('../fonts/Entypo/css/entypo.css');
+
+/* Import FontAwesome */
+@import url('../fonts/FontAwesome/css/font-awesome.css');
+
+/* Import FontMfizz */
+@import url('../fonts/FontMfizz/css/font-mfizz.css');
+
+/* Import Glyphicons */
+@import url('../fonts/Glyphicons/css/glyphicons.css');
+
+/* Import IonIcons */
+@import url('../fonts/IonIcons/css/ionicons.css');
+
+/* Import MaterialDesignIcons */
+@import url('../fonts/MaterialDesignIcons/css/material-icons.css');

@@ -1,0 +1,9 @@
+/* ========================================================================
+ * Custom - Include desired custom stuff (CSS)
+ * ========================================================================
+ * Copyright 2016-2017 Joakim Langeler
+ * Licensed under MIT (https://github.com/langeler/)
+ * ======================================================================== */
+
+/* Import custom style */
+@import url('./custom/application.css');
