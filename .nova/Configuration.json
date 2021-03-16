@@ -1,3 +1,9 @@
 {
-  "workspace.color" : 9
+  "index.ignored_file_patterns" : [
+    ".nova"
+  ],
+  "php.validate" : "onSave",
+  "workspace.color" : 9,
+  "workspace.preview_type" : "custom",
+  "workspace.preview_url" : "https:\/\/perunio"
 }
