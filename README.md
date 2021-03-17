@@ -1,2 +1,2 @@
-# PerunioUMS
-PHP 5, PDO / MySQL: User management system with support for roles, page security and other useful features.
+# PHP 7 MVC Project
+A renewal of my old school PHP 5 MVC framework to PHP 7.

@@ -59,7 +59,7 @@ if (!defined("LANGUAGE_DIR")) {
 }
 
 if (!defined("TPL_DIR")) {
-	  define("TPL_DIR", APP_DIR . DIRECTORY_SEPARATOR . "templates");
+  define("TPL_DIR", APP_DIR . DIRECTORY_SEPARATOR . "templates");
 }
 
 if (!defined("VIEWS_DIR")) {

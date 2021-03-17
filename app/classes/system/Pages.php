@@ -1,209 +1,183 @@
 <?php
 
-class Pages extends Obj {
+class Pages extends Obj
+{
+  private $defaultPages = [];
 
-	private $defaultPages = array();
+  public function __construct()
+  {
+    parent::__construct();
 
-	public function __construct() {
+    $this->defaultPages = [
+      "index" => [
+        "private" => 0,
+        "isAllowedToBePublic" => true,
+      ],
+      "login" => [
+        "private" => 0,
+        "isAllowedToBePublic" => true,
+        "isAllowedToBePrivate" => false,
+      ],
+      "forgot-password" => [
+        "private" => 0,
+        "isAllowedToBePublic" => true,
+      ],
+      "recover-password" => [
+        "private" => 0,
+        "isAllowedToBePublic" => true,
+      ],
+      "register" => [
+        "private" => 0,
+        "isAllowedToBePublic" => true,
+      ],
+      "resend-activation" => [
+        "private" => 0,
+        "isAllowedToBePublic" => true,
+      ],
+      "account" => [
+        "private" => 1,
+        "isAllowedToBePublic" => false,
+      ],
+      "admin_configuration" => [
+        "private" => 1,
+        "isAllowedToBePublic" => false,
+      ],
+      "admin_pages" => [
+        "private" => 1,
+        "isAllowedToBePublic" => false,
+      ],
+      "admin_permissions" => [
+        "private" => 1,
+        "isAllowedToBePublic" => false,
+      ],
+      "admin_users" => [
+        "private" => 1,
+        "isAllowedToBePublic" => false,
+      ],
+    ];
+  }
 
-		parent::__construct();
+  public function checkForNewPages()
+  {
+    $pages = $this->defaultPages;
 
-		$this->defaultPages = array(
-			'index' => array(
-				'private' => 0,
-				'isAllowedToBePublic' => true
-			),
-			'login' => array(
-				'private' => 0,
-				'isAllowedToBePublic' => true,
-				'isAllowedToBePrivate' => false
-			),
-			'forgot-password' => array(
-				'private' => 0,
-				'isAllowedToBePublic' => true
-			),
-			'recover-password' => array(
-				'private' => 0,
-				'isAllowedToBePublic' => true
-			),
-			'register' => array(
-				'private' => 0,
-				'isAllowedToBePublic' => true
-			),
-			'resend-activation' => array(
-				'private' => 0,
-				'isAllowedToBePublic' => true
-			),
-			'account' => array(
-				'private' => 1,
-				'isAllowedToBePublic' => false
-			),
-			'admin_configuration' => array(
-				'private' => 1,
-				'isAllowedToBePublic' => false
-			),
-			'admin_pages' => array(
-				'private' => 1,
-				'isAllowedToBePublic' => false
-			),
-			'admin_permissions' => array(
-				'private' => 1,
-				'isAllowedToBePublic' => false
-			),
-			'admin_users' => array(
-				'private' => 1,
-				'isAllowedToBePublic' => false
-			)
-		);
-	}
+    $savedPages = $this->getDb()->getList("pages", ["name", "id"]);
 
-	public function checkForNewPages() {
+    $availablePages = Utils::getDirectoryFiles(VIEWS_DIR);
 
-		$pages = $this->defaultPages;
+    foreach ($availablePages as $p) {
+      if (!isset($pages[$p])) {
+        $pages[$p] = [
+          "private" => 0,
+        ];
+      }
+    }
 
-		$savedPages = $this->getDb()->getList('pages',
-			array(
-				'name',
-				'id'
-			)
-		);
+    //save new pages if found
+    foreach ($pages as $p => $v) {
+      if (isset($savedPages[$p])) {
+        continue;
+      }
 
-		$availablePages =	 Utils::getDirectoryFiles(VIEWS_DIR);
+      $pid = $this->getDb()->insert("pages", [
+        "name" => $p,
+        "private" => $v["private"],
+      ]);
 
-		foreach ($availablePages as $p) {
+      if ($pid) {
+        //add admin permission to new pages
+        Permissions::make()->assignPermissionToPage(1, $pid);
+      }
+    }
 
-			if(!isset($pages[$p])) {
+    $savedPages = $this->getDb()->getList("pages", ["name", "id"]);
 
-				$pages[$p] = array(
-					'private' => 0
-				);
-			}
-		}
+    foreach ($savedPages as $pn => $id) {
+      if (!isset($pages[$pn])) {
+        //delete unused page
+        $res = $this->getDb()->delete("pages", [
+          "where" => [
+            "name" => $pn,
+          ],
+        ]);
 
-		//save new pages if found
-		foreach ($pages as $p => $v) {
+        //delete all permissions associated with this page
+        if ($res) {
+          $this->getDb()->query(
+            sprintf(
+              "DELETE FROM %spages_permissions WHERE page_id = ? ",
+              $this->getDb()->getPrefix()
+            ),
+            [$id]
+          );
+        }
+      }
+    }
 
-			if(isset($savedPages[$p])) {
-				continue;
-			}
+    return $this->getAll();
+  }
 
-			$pid = $this->getDb()->insert('pages',
-				array(
-					'name' => $p,
-					'private' => $v['private']
-				)
-			);
+  public function getAll($type = null)
+  {
+    if ($type === "list") {
+      return $this->getDb()->getList("pages", ["id", "name"]);
+    }
 
-			if($pid) {
+    return $this->getDb()->get("pages", [
+      "order" => ["id", "asc"],
+    ]);
+  }
 
-				//add admin permission to new pages
-				Permissions::make()->assignPermissionToPage(1, $pid);
-			}
-		}
+  public function get($value, $field = "id")
+  {
+    return $this->getDb()->getOne("pages", [
+      "where" => [
+        $field => $value,
+      ],
+    ]);
+  }
 
-		$savedPages = $this->getDb()->getList('pages',
-			array(
-				'name',
-				'id'
-			)
-		);
+  public function isAllowedToBePrivate($id)
+  {
+    $page = $this->get($id);
 
-		foreach ($savedPages as $pn => $id) {
+    if (empty($page)) {
+      return null;
+    }
 
-			if(!isset($pages[$pn])) {
+    $pageName = $page["name"];
 
-				//delete unused page
-				$res = $this->getDb()->delete('pages',
-					array(
-						'where' => array(
-							'name' => $pn
-							)
-					)
-				);
+    if (
+      isset(
+        $this->defaultPages[$pageName],
+        $this->defaultPages[$pageName]["isAllowedToBePrivate"]
+      )
+    ) {
+      return $this->defaultPages[$pageName]["isAllowedToBePrivate"];
+    }
 
-				//delete all permissions associated with this page
-				if($res) {
+    return true;
+  }
 
-					$this->getDb()->query(
+  public function isAllowedToBePublic($id)
+  {
+    $page = $this->get($id);
 
-						sprintf('DELETE FROM %spages_permissions WHERE page_id = ? ',
-							$this->getDb()->getPrefix()
-						),
-						array(
-							$id
-						)
-					);
-				}
-			}
-		}
+    if (empty($page)) {
+      return null;
+    }
 
-		return $this->getAll();
-	}
+    $pageName = $page["name"];
 
-	public function getAll($type = null) {
+    if (
+      isset(
+        $this->defaultPages[$pageName],
+        $this->defaultPages[$pageName]["isAllowedToBePublic"]
+      )
+    ) {
+      return $this->defaultPages[$pageName]["isAllowedToBePublic"];
+    }
 
-		if($type === 'list') {
-
-			return $this->getDb()->getList('pages',
-				array(
-					'id',
-					'name'
-				)
-			);
-		}
-
-		return $this->getDb()->get('pages',
-			array(
-				'order' => array(
-					'id',
-					'asc'
-				)
-			)
-		);
-	}
-
-	public function get($value, $field = 'id') {
-
-		return $this->getDb()->getOne('pages',
-			array(
-				'where' => array(
-					$field => $value
-				)
-			)
-		);
-	}
-
-	public function isAllowedToBePrivate($id) {
-
-		$page = $this->get($id);
-
-		if(empty($page)) {
-			return null;
-		}
-
-		$pageName = $page['name'];
-
-		if( isset($this->defaultPages[$pageName], $this->defaultPages[$pageName]['isAllowedToBePrivate']) ){
-			return $this->defaultPages[$pageName]['isAllowedToBePrivate'];
-		}
-
-		return true;
-	}
-
-	public function isAllowedToBePublic($id) {
-
-		$page = $this->get($id);
-
-		if(empty($page)) {
-			return null;
-		}
-
-		$pageName = $page['name'];
-
-		if( isset($this->defaultPages[$pageName], $this->defaultPages[$pageName]['isAllowedToBePublic']) ){
-			return $this->defaultPages[$pageName]['isAllowedToBePublic'];
-		}
-
-		return true;
-	}
+    return true;
+  }
 }
